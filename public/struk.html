@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Struk Pesanan</title>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
+
 <body>
   <header>
     <h1>Struk Pesanan</h1>
@@ -36,6 +38,7 @@
         <table class="rincian">
           ${baris}
           <tr class="garis"><td>Subtotal</td><td id="struk-subtotal">${formatRupiah(p.subtotal)}</td></tr>
+          ${p.diskon > 0 ? `<tr><td>Diskon mahasiswa (10%)</td><td id="struk-diskon">-${formatRupiah(p.diskon)}</td></tr>` : ""}
           <tr><td>Pajak (10%)</td><td id="struk-pajak">${formatRupiah(p.pajak)}</td></tr>
           <tr><td>Biaya layanan</td><td id="struk-biaya-layanan">${formatRupiah(p.biaya_layanan)}</td></tr>
           <tr class="total"><td>Total</td><td id="struk-total">${formatRupiah(p.total)}</td></tr>
@@ -46,4 +49,5 @@
     muatStruk();
   </script>
 </body>
+
 </html>
